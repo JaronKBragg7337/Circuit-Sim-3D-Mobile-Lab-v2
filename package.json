@@ -1,0 +1,10 @@
+{
+  "name": "circuit-sim-3d-mobile-lab",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "test": "node tests/core.test.mjs"
+  }
+}

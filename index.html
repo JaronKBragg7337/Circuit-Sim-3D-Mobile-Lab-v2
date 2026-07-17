@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Circuit Sim 3D — AVR workbench</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23241f19'/%3E%3Cpath d='M9 2 4 9h3l-1 5 6-8H9z' fill='%23e0a458'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/",
+    "avr8js": "./vendor/avr8js.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header id="topbar">
+  <button id="btn-palette-toggle" class="tb icon" title="Components" aria-label="Open components">☰</button>
+  <button id="btn-run" class="tb">Run</button>
+  <button id="btn-reset" class="tb">Reset</button>
+  <select id="preset-select" class="tb" title="Preset circuits">
+    <option value="">Load preset…</option>
+  </select>
+  <label class="tb speed desktop-speed">Speed
+    <input type="range" id="speed" min="0.1" max="1" step="0.05" value="1">
+    <span id="speed-val">1x</span>
+  </label>
+  <span class="spacer"></span>
+  <button id="btn-undo" class="tb desktop-tool" title="Undo" aria-label="Undo">↶</button>
+  <button id="btn-redo" class="tb desktop-tool" title="Redo" aria-label="Redo">↷</button>
+  <button id="btn-serial-toggle" class="tb desktop-tool">Serial</button>
+  <button id="btn-code-toggle" class="tb icon desktop-tool" title="Code panel">‹›</button>
+  <button id="btn-project-toggle" class="tb icon" title="Workbench menu" aria-label="Open workbench menu">•••</button>
+</header>
+
+<aside id="palette" class="panel sheet" aria-label="Component browser"></aside>
+
+<aside id="codepanel" class="panel sheet">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="panel-title-row">
+    <h2>Sketch — <span id="code-title"></span></h2>
+    <button class="sheet-close" data-close-panel="codepanel" aria-label="Close code panel">×</button>
+  </div>
+  <textarea id="code" spellcheck="false"></textarea>
+  <p id="code-note" class="note"></p>
+</aside>
+
+<section id="serial" class="sheet">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div id="serial-head">
+    <span>Serial monitor — 9600 8N1</span>
+    <span class="spacer"></span>
+    <button id="serial-clear" class="tb small">Clear</button>
+    <button id="serial-collapse" class="tb small">Hide</button>
+  </div>
+  <pre id="serial-out"></pre>
+  <div id="serial-in-row">
+    <input id="serial-in" placeholder="send to RX…" autocomplete="off">
+    <button id="serial-send" class="tb small">Send</button>
+  </div>
+</section>
+
+<section id="projectpanel" class="panel sheet" aria-label="Workbench menu">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="panel-title-row">
+    <h2>Workbench</h2>
+    <button class="sheet-close" data-close-panel="projectpanel" aria-label="Close workbench menu">×</button>
+  </div>
+
+  <div class="mobile-only project-section">
+    <label class="project-label" for="speed-mobile">Simulation speed</label>
+    <div class="mobile-speed-row">
+      <input type="range" id="speed-mobile" min="0.1" max="1" step="0.05" value="1">
+      <span id="speed-mobile-val">1x</span>
+    </div>
+  </div>
+
+  <div class="mobile-only project-actions project-section">
+    <button id="btn-menu-reset" class="project-btn">Reset simulation</button>
+    <button id="btn-open-serial" class="project-btn">Serial monitor</button>
+    <button id="btn-open-code" class="project-btn">View sketch</button>
+  </div>
+
+  <div class="project-section">
+    <label class="project-label" for="project-name">Circuit name</label>
+    <input id="project-name" class="project-input" maxlength="60" value="My circuit" autocomplete="off">
+    <button id="btn-save-project" class="project-btn primary">Save circuit</button>
+    <div id="autosave-note" class="project-note">Changes autosave on this device.</div>
+  </div>
+
+  <div class="project-actions project-section">
+    <button id="btn-menu-undo" class="project-btn">Undo</button>
+    <button id="btn-menu-redo" class="project-btn">Redo</button>
+    <button id="btn-export-project" class="project-btn">Export JSON</button>
+    <label class="project-btn file-btn" for="project-import">Import JSON</label>
+    <input id="project-import" type="file" accept="application/json,.json" hidden>
+  </div>
+
+  <div class="project-section">
+    <h3 class="project-heading">Saved circuits</h3>
+    <div id="saved-projects" class="saved-projects"></div>
+  </div>
+</section>
+
+<div id="props" class="sheet"></div>
+
+<div id="touch-target" aria-live="polite"></div>
+
+<footer id="statusbar">
+  <span id="st-time">t = 0.00 s</span>
+  <span id="st-cps">no firmware</span>
+  <span id="st-net"></span>
+  <span class="spacer"></span>
+  <span id="st-msg"></span>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
