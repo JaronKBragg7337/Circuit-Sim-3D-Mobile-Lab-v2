@@ -2,17 +2,11 @@
 
 A mobile-first 3D Arduino and breadboard workbench. It combines a procedural Three.js scene, a nodal circuit solver, ATmega328P machine-code emulation, analog input, PWM, serial, LCD decoding, audio feedback, and touch-friendly circuit construction.
 
-## Open it
+## Try it online
 
-The simulator is completely self-contained; Three.js and avr8js are bundled locally.
+**[Open Circuit Sim 3D — Mobile Lab](https://jaronkbragg7337.github.io/Circuit-Sim-3D-Mobile-Lab-v2/)**
 
-From this folder:
-
-```bash
-python3 -m http.server 4173
-```
-
-Then open `http://localhost:4173`.
+It runs directly in a modern web browser, including on phones and tablets. Nothing needs to be installed.
 
 ## Mobile controls
 
